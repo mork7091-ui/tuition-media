@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#006A4E">
+
+<title>Tuition Media - শিক্ষার নতুন ঠিকানা</title>
+<meta name="description" content="বাংলাদেশের শিক্ষার্থী, শিক্ষক ও অভিভাবকদের জন্য টিউশন এবং শিক্ষা বিষয়ক প্ল্যাটফর্ম।">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --green:#006A4E;
+ --green2:#00865F;
+ --red:#F42A41;
+ --light:#F4F8F5;
+ --white:#FFFFFF;
+ --dark:#172B23;
+ --gray:#718078;
+ --border:#E3ECE6;
+ --shadow:0 8px 30px rgba(0,60,40,.07);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ font-family:'Hind Siliguri',sans-serif;
+ background:var(--light);
+ color:var(--dark);
+ line-height:1.7;
+}
+
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:92%;max-width:1160px;margin:auto}
+
+/* HEADER */
+
+header{
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 2px 15px rgba(0,0,0,.05);
+}
+
+.nav{
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+
+.logo{
+ font-size:27px;
+ font-weight:800;
+ color:var(--green);
+ letter-spacing:-1px;
+}
+
+.logo span{color:var(--red)}
+
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:25px;
+ font-weight:600;
+ font-size:15px;
+}
+
+.nav-links a:hover{color:var(--green2)}
+
+.nav-buttons{display:flex;gap:9px}
+
+.btn{
+ border:0;
+ padding:10px 19px;
+ border-radius:9px;
+ font-weight:700;
+ transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px)}
+
+.btn-green{background:var(--green);color:white}
+.btn-red{background:var(--red);color:white}
+.btn-light{background:#EDF5EF;color:var(--green)}
+
+.menu-toggle{
+ display:none;
+ background:none;
+ border:0;
+ font-size:27px;
+ color:var(--green);
+}
+
+/* HERO */
+
+.hero{
+ background:linear-gradient(130deg,#004D38,#007A55);
+ color:white;
+ padding:75px 0 65px;
+ position:relative;
+ overflow:hidden;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:280px;
+ height:280px;
+ border-radius:50%;
+ background:rgba(244,42,65,.14);
+ right:-80px;
+ top:-100px;
+}
+
+.hero-content{
+ position:relative;
+ text-align:center;
+ max-width:800px;
+ margin:auto;
+}
+
+.hero-label{
+ display:inline-block;
+ padding:6px 15px;
+ background:#ffffff20;
+ border:1px solid #ffffff35;
+ border-radius:30px;
+ font-size:14px;
+ margin-bottom:17px;
+}
+
+.hero h1{
+ font-size:clamp(32px,6vw,53px);
+ line-height:1.3;
+ font-weight:800;
+}
+
+.hero h1 span{color:#FF6676}
+
+.hero p{
+ color:#E1F4E9;
+ max-width:600px;
+ margin:15px auto 27px;
+ font-size:17px;
+}
+
+.search-box{
+ background:white;
+ padding:9px;
+ border-radius:14px;
+ display:flex;
+ max-width:700px;
+ margin:auto;
+ box-shadow:0 10px 35px #002c1e40;
+}
+
+.search-box input{
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:0;
+ padding:12px;
+ color:var(--dark);
+ background:transparent;
+}
+
+.search-box button{
+ background:var(--red);
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:12px 25px;
+ font-weight:700;
+}
+
+.hero-info{
+ margin-top:22px;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:20px;
+ font-size:14px;
+ color:#E5F5EB;
+}
+
+/* COMMON */
+
+section{padding:65px 0}
+
+.section-heading{text-align:center;margin-bottom:30px}
+
+.section-heading h2{
+ font-size:30px;
+ font-weight:800;
+ color:var(--green);
+}
+
+.section-heading p{color:var(--gray);margin-top:5px}
+
+.red-line{
+ width:55px;
+ height:4px;
+ background:var(--red);
+ border-radius:10px;
+ margin:10px auto 0;
+}
+
+/* CATEGORY */
+
+.categories{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+
+.category{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:24px 12px;
+ text-align:center;
+ transition:.25s;
+ cursor:pointer;
+}
+
+.category:hover{
+ transform:translateY(-5px);
+ box-shadow:var(--shadow);
+ border-color:var(--green);
+}
+
+.category-icon{
+ width:60px;
+ height:60px;
+ border-radius:17px;
+ background:#E9F5EC;
+ display:grid;
+ place-items:center;
+ font-size:30px;
+ margin:0 auto 12px;
+}
+
+.category h3{font-size:17px;color:var(--dark)}
+.category p{font-size:13px;color:var(--gray)}
+
+/* JOBS */
+
+.jobs-section{background:#EBF3ED}
+
+.filter-row{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ justify-content:center;
+ margin-bottom:25px;
+}
+
+.filter{
+ padding:8px 18px;
+ border:1px solid var(--border);
+ background:white;
+ border-radius:30px;
+ color:var(--green);
+ font-weight:600;
+}
+
+.filter.active{
+ background:var(--green);
+ color:white;
+}
+
+.jobs{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:18px;
+}
+
+.job{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:22px;
+ transition:.2s;
+}
+
+.job:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+
+.job-top{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ align-items:start;
+}
+
+.job h3{font-size:19px;color:var(--green)}
+
+.demo-tag{
+ font-size:11px;
+ color:#9B4A00;
+ background:#FFF1DA;
+ padding:4px 9px;
+ border-radius:20px;
+ white-space:nowrap;
+}
+
+.job-tags{margin:12px 0}
+
+.tag{
+ display:inline-block;
+ padding:4px 10px;
+ background:#EDF5EF;
+ color:var(--green);
+ border-radius:20px;
+ font-size:12px;
+ margin:3px;
+}
+
+.job-details{
+ display:grid;
+ gap:5px;
+ color:var(--gray);
+ font-size:14px;
+}
+
+.job-bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-top:1px solid var(--border);
+ margin-top:17px;
+ padding-top:14px;
+ gap:10px;
+}
+
+.salary{font-weight:800;color:var(--green);font-size:17px}
+
+.no-results{
+ display:none;
+ text-align:center;
+ padding:25px;
+ color:var(--gray);
+}
+
+/* HOW IT WORKS */
+
+.steps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.step{
+ text-align:center;
+ background:white;
+ padding:25px 17px;
+ border-radius:16px;
+ border:1px solid var(--border);
+}
+
+.step-number{
+ width:48px;
+ height:48px;
+ background:var(--green);
+ color:white;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:21px;
+ font-weight:800;
+ margin:0 auto 14px;
+}
+
+.step h3{color:var(--green);margin-bottom:6px}
+.step p{color:var(--gray);font-size:14px}
+
+/* USER SECTION */
+
+.user-cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.user-card{
+ background:white;
+ border:1px solid var(--border);
+ padding:25px;
+ border-radius:16px;
+ text-align:center;
+}
+
+.user-card .icon{font-size:37px}
+.user-card h3{color:var(--green);margin:10px 0 5px}
+.user-card p{color:var(--gray);font-size:14px}
+
+/* CTA */
+
+.cta{
+ background:linear-gradient(120deg,#006A4E,#00865F);
+ color:white;
+ border-radius:22px;
+ padding:45px 20px;
+ text-align:center;
+}
+
+.cta h2{font-size:30px}
+.cta p{color:#DDF2E5;margin:8px 0 20px}
+.cta .btn{background:var(--red);color:white}
+
+/* FOOTER */
+
+footer{
+ background:#073D2E;
+ color:white;
+ padding:48px 0 20px;
+}
+
+.footer-grid{
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:35px;
+}
+
+.footer-logo{font-size:27px;font-weight:800}
+.footer-logo span{color:#FF6676}
+
+footer p{color:#D2E6DA;font-size:14px;margin-top:10px}
+footer h3{margin-bottom:13px}
+footer a{
+ display:block;
+ color:#D2E6DA;
+ margin:7px 0;
+ font-size:14px;
+}
+
+footer a:hover{color:#FF7582}
+
+.copyright{
+ border-top:1px solid #ffffff25;
+ margin-top:30px;
+ padding-top:18px;
+ text-align:center;
+ color:#C4DACE;
+ font-size:13px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px){
+
+ .nav{min-height:67px}
+ .logo{font-size:23px}
+ .menu-toggle{display:block}
+
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:67px;
+  left:0;
+  width:100%;
+  background:white;
+  padding:20px 5%;
+  flex-direction:column;
+  align-items:flex-start;
+  box-shadow:var(--shadow);
+ }
+
+ .nav-links.open{display:flex}
+ .nav-buttons .btn{padding:8px 10px;font-size:12px}
+
+ .hero{padding:52px 0 45px}
+ .hero p{font-size:15px}
+ .search-box input{font-size:13px}
+ .search-box button{padding:10px 14px;font-size:13px}
+ .hero-info{gap:9px;font-size:12px}
+
+ section{padding:45px 0}
+ .section-heading h2{font-size:25px}
+
+ .categories{grid-template-columns:repeat(2,1fr);gap:12px}
+ .category{padding:18px 8px}
+
+ .jobs{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ .user-cards{grid-template-columns:1fr}
+
+ .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
+ .footer-grid>div:first-child{grid-column:1/-1}
+ .cta h2{font-size:25px}
+}
+
+@media(max-width:380px){
+ .nav-buttons .btn{padding:7px 8px}
+ .logo{font-size:20px}
+ .job{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+
+  <a href="#" class="logo">Tuition <span>Media</span></a>
+
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#">হোম</a>
+   <a href="#categories">ক্যাটাগরি</a>
+   <a href="#tuition">টিউশন</a>
+   <a href="#about">আমাদের সম্পর্কে</a>
+  </nav>
+
+  <div class="nav-buttons">
+   <a href="#join" class="btn btn-light">লগইন</a>
+   <a href="#join" class="btn btn-green">যোগ দিন</a>
+  </div>
+
+ </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="hero">
+ <div class="container hero-content">
+
+  <div class="hero-label">🇧🇩 বাংলাদেশের শিক্ষা ও টিউশন প্ল্যাটফর্ম</div>
+
+  <h1>
+   শিক্ষার নতুন ঠিকানা<br>
+   <span>Tuition Media</span>
+  </h1>
+
+  <p>
+   তোমার পছন্দের টিউশন খুঁজে নাও।
+   শিক্ষক, শিক্ষার্থী ও অভিভাবকদের জন্য
+   একটি নির্ভরযোগ্য ডিজিটাল প্ল্যাটফর্ম।
+  </p>
+
+  <div class="search-box">
+   <input
+    id="searchInput"
+    type="search"
+    placeholder="বিষয়, এলাকা বা ক্লাস লিখুন..."
+    aria-label="টিউশন খুঁজুন"
+   >
+   <button onclick="searchJobs()">🔍 খুঁজুন</button>
+  </div>
+
+  <div class="hero-info">
+   <span>✓ সহজে টিউশন খুঁজুন</span>
+   <span>✓ শিক্ষা আপডেট</span>
+   <span>✓ শিক্ষার্থী কমিউনিটি</span>
+  </div>
+
+ </div>
+</div>
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+ <div class="container">
+
+  <div class="section-heading">
+   <h2>জনপ্রিয় ক্যাটাগরি</h2>
+   <p>তোমার প্রয়োজন অনুযায়ী সেবা বেছে নাও</p>
+   <div class="red-line"></div>
+  </div>
+
+  <div class="categories">
+
+   <div class="category" onclick="filterCategory('স্কুল')">
+    <div class="category-icon">📚</div>
+    <h3>স্কুল টিউশন</h3>
+    <p>প্রথম থেকে দশম শ্রেণি</p>
+   </div>
+
+   <div class="category" onclick="filterCategory('কলেজ')">
+    <div class="category-icon">🎓</div>
+    <h3>কলেজ টিউশন</h3>
+    <p>একাদশ ও দ্বাদশ শ্রেণি</p>
+   </div>
+
+   <div class="category" onclick="filterCategory('হোম')">
+    <div class="category-icon">🏠</div>
+    <h3>হোম টিউশন</h3>
+    <p>বাসায় গিয়ে পড়ানো</p>
+   </div>
+
+   <div class="category" onclick="filterCategory('অনলাইন')">
+    <div class="category-icon">💻</div>
+    <h3>অনলাইন টিউশন</h3>
+    <p>ঘরে বসে পড়াশোনা</p>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- TUITION -->
+
+<section class="jobs-section" id="tuition">
+ <div class="container">
+
+  <div class="section-heading">
+   <h2>সাম্প্রতিক টিউশন</h2>
+   <p>নতুন টিউশন বিজ্ঞপ্তি খুঁজে দেখুন</p>
+   <div class="red-line"></div>
+  </div>
+
+  <div class="filter-row">
+   <button class="filter active" onclick="filterJobs('সব',this)">সব</button>
+   <button class="filter" onclick="filterJobs('স্কুল',this)">স্কুল</button>
+   <button class="filter" onclick="filterJobs('কলেজ',this)">কলেজ</button>
+   <button class="filter" onclick="filterJobs('হোম',this)">হোম</button>
+   <button class="filter" onclick="filterJobs('অনলাইন',this)">অনলাইন</button>
+  </div>
+
+  <div class="jobs" id="jobList">
+
+   <article class="job" data-category="স্কুল হোম">
+    <div class="job-top">
+     <h3>গণিত শিক্ষক প্রয়োজন</h3>
+     <span class="demo-tag">নমুনা</span>
+    </div>
+    <div class="job-tags">
+     <span class="tag">স্কুল</span>
+     <span class="tag">হোম টিউশন</span>
+    </div>
+    <div class="job-details">
+     <span>📍 মিরপুর, ঢাকা</span>
+     <span>📖 ক্লাস: ৬-৮</span>
+     <span>📘 বিষয়: গণিত</span>
+    </div>
+    <div class="job-bottom">
+     <span class="salary">৳৫,০০০ / মাস</span>
+     <button class="btn btn-green" onclick="showDemo()">বিস্তারিত</button>
+    </div>
+   </article>
+
+   <article class="job" data-category="স্কুল হোম">
+    <div class="job-top">
+     <h3>ইংরেজি শিক্ষক প্রয়োজন</h3>
+     <span class="demo-tag">নমুনা</span>
+    </div>
+    <div class="job-tags">
+     <span class="tag">স্কুল</span>
+     <span class="tag">হোম টিউশন</span>
+    </div>
+    <div class="job-details">
+     <span>📍 উত্তরা, ঢাকা</span>
+     <span>📖 ক্লাস: ৯-১০</span>
+     <span>📘 বিষয়: ইংরেজি</span>
+    </div>
+    <div class="job-bottom">
+     <span class="salary">৳৬,০০০ / মাস</span>
+     <button class="btn btn-green" onclick="showDemo()">বিস্তারিত</button>
+    </div>
+   </article>
+
+   <article class="job" data-category="কলেজ অনলাইন">
+    <div class="job-top">
+     <h3>পদার্থবিজ্ঞান শিক্ষক</h3>
+     <span class="demo-tag">নমুনা</span>
+    </div>
+    <div class="job-tags">
+     <span class="tag">কলেজ</span>
+     <span class="tag">অনলাইন</span>
+    </div>
+    <div class="job-details">
+     <span>📍 অনলাইন</span>
+     <span>📖 ক্লাস: ১১-১২</span>
+     <span>📘 বিষয়: পদার্থবিজ্ঞান</span>
+    </div>
+    <div class="job-bottom">
+     <span class="salary">৳৪,০০০ / মাস</span>
+     <button class="btn btn-green" onclick="showDemo()">বিস্তারিত</button>
+    </div>
+   </article>
+
+   <article class="job" data-category="স্কুল হোম">
+    <div class="job-top">
+     <h3>প্রাথমিক শিক্ষক প্রয়োজন</h3>
+     <span class="demo-tag">নমুনা</span>
+    </div>
+    <div class="job-tags">
+     <span class="tag">স্কুল</span>
+     <span class="tag">হোম টিউশন</span>
+    </div>
+    <div class="job-details">
+     <span>📍 ধানমন্ডি, ঢাকা</span>
+     <span>📖 ক্লাস: ১-৫</span>
+     <span>📘 বিষয়: সকল বিষয়</span>
+    </div>
+    <div class="job-bottom">
+     <span class="salary">৳৩,৫০০ / মাস</span>
+     <button class="btn btn-green" onclick="showDemo()">বিস্তারিত</button>
+    </div>
+   </article>
+
+  </div>
+
+  <div class="no-results" id="noResults">
+   😔 কোনো টিউশন পাওয়া যায়নি।
+  </div>
+
+ </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="about">
+ <div class="container">
+
+  <div class="section-heading">
+   <h2>যেভাবে কাজ করবে</h2>
+   <p>মাত্র তিনটি সহজ ধাপে শুরু করো</p>
+   <div class="red-line"></div>
+  </div>
+
+  <div class="steps">
+
+   <div class="step">
+    <div class="step-number">১</div>
+    <h3>অ্যাকাউন্ট তৈরি</h3>
+    <p>শিক্ষার্থী, শিক্ষক অথবা অভিভাবক হিসেবে যুক্ত হও।</p>
+   </div>
+
+   <div class="step">
+    <div class="step-number">২</div>
+    <h3>টিউশন খুঁজে নাও</h3>
+    <p>তোমার পছন্দের বিষয় ও এলাকার টিউশন খুঁজে দেখো।</p>
+   </div>
+
+   <div class="step">
+    <div class="step-number">৩</div>
+    <h3>যোগাযোগ করো</h3>
+    <p>পছন্দের টিউশনের জন্য আবেদন করার সুযোগ পাবে।</p>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- USERS -->
+
+<section style="background:#EBF3ED" id="join">
+ <div class="container">
+
+  <div class="section-heading">
+   <h2>সবার জন্য Tuition Media</h2>
+   <p>তোমার পরিচয় অনুযায়ী প্ল্যাটফর্মে যুক্ত হও</p>
+   <div class="red-line"></div>
+  </div>
+
+  <div class="user-cards">
+
+   <div class="user-card">
+    <div class="icon">🎓</div>
+    <h3>শিক্ষার্থী</h3>
+    <p>টিউশন খুঁজো, পড়াশোনা করো এবং নতুন সুযোগ খুঁজে নাও।</p>
+   </div>
+
+   <div class="user-card">
+    <div class="icon">👨‍🏫</div>
+    <h3>শিক্ষক</h3>
+    <p>নিজের দক্ষতা অনুযায়ী শিক্ষার্থী খুঁজে নাও।</p>
+   </div>
+
+   <div class="user-card">
+    <div class="icon">👨‍👩‍👧</div>
+    <h3>অভিভাবক</h3>
+    <p>সন্তানের জন্য উপযুক্ত শিক্ষক খুঁজে নাও।</p>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+
+<section>
+ <div class="container">
+  <div class="cta">
+   <h2>শিক্ষার নতুন যাত্রায় যুক্ত হও!</h2>
+   <p>Tuition Media-এর সঙ্গে এগিয়ে যাও নতুন সম্ভাবনার পথে।</p>
+   <button class="btn" onclick="showDemo()">আজই যুক্ত হও</button>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div>
+    <div class="footer-logo">Tuition <span>Media</span></div>
+    <p>
+     বাংলাদেশের শিক্ষার্থী, শিক্ষক ও অভিভাবকদের
+     জন্য একটি আধুনিক শিক্ষা ও টিউশন প্ল্যাটফর্ম।
+    </p>
+   </div>
+
+   <div>
+    <h3>দরকারি লিংক</h3>
+    <a href="#">হোম</a>
+    <a href="#categories">ক্যাটাগরি</a>
+    <a href="#tuition">টিউশন</a>
+    <a href="#about">আমাদের সম্পর্কে</a>
+   </div>
+
+   <div>
+    <h3>আমাদের সেবা</h3>
+    <a href="#tuition">টিউশন খুঁজুন</a>
+    <a href="#join">শিক্ষার্থী</a>
+    <a href="#join">শিক্ষক</a>
+    <a href="#join">অভিভাবক</a>
+   </div>
+
+  </div>
+
+  <div class="copyright">
+   © 2026 Tuition Media. All Rights Reserved. 🇧🇩
+  </div>
+
+ </div>
+</footer>
+
+<script>
+
+function toggleMenu(){
+ document.getElementById('navLinks').classList.toggle('open');
+}
+
+function showDemo(){
+ alert('এই ফিচারটি এখনো তৈরি হচ্ছে। খুব শিগগিরই চালু হবে।');
+}
+
+function searchJobs(){
+ const query=document.getElementById('searchInput').value.toLowerCase().trim();
+ const cards=document.querySelectorAll('.job');
+ let count=0;
+
+ cards.forEach(card=>{
+  const match=card.innerText.toLowerCase().includes(query);
+  card.style.display=match?'block':'none';
+  if(match) count++;
+ });
+
+ document.getElementById('noResults').style.display=count?'none':'block';
+}
+
+function filterJobs(category,button){
+ const cards=document.querySelectorAll('.job');
+
+ document.querySelectorAll('.filter').forEach(btn=>{
+  btn.classList.remove('active');
+ });
+
+ if(button) button.classList.add('active');
+
+ let count=0;
+
+ cards.forEach(card=>{
+  const match=category==='সব' ||
+  card.dataset.category.includes(category);
+
+  card.style.display=match?'block':'none';
+  if(match) count++;
+ });
+
+ document.getElementById('noResults').style.display=count?'none':'block';
+
+ document.getElementById('tuition').scrollIntoView({behavior:'smooth'});
+}
+
+function filterCategory(category){
+ filterJobs(category,null);
+}
+
+document.getElementById('searchInput').addEventListener('input',searchJobs);
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('open');
+ });
+});
+
+</script>
+
+</body>
+</html>
